@@ -1,0 +1,29 @@
+name: Release model
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'RandomAffect/CharMorph-MB-Lab-Male'
+    runs-on: ubuntu-24.04
+    steps:
+      # Checkout v7.0.1 fetches the tagged model and its LFS payloads.
+      # https://github.com/actions/checkout/blob/v7.0.1/LICENSE
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Package and publish model
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/release_model.py --model mb_male --revision "$GITHUB_SHA" --publish
