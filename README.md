@@ -17,6 +17,10 @@ This is the Repo for the Male version.
 
 *  Gender Seperation between Male & Female Characters
 
+## MB-Lab Male releases
+
+[Release notes for `blender-5.2.lts-dev.0` on GitHub](https://github.com/RandomAffect/CharMorph-MB-Lab-Male/blob/main/release-notes/mb_male-blender-5.2.lts-dev.0.md)
+
 ## Installation manual
 
 Go to your charmorph folder, at `%APPDATA%/Blender Foundation/[INSERT YOUR BLENDER VERSION]/scripts/addons/[INSERT YOUR CHARMORPH DIRECTORY]/data/characters/` 
